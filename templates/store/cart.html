@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Jayanthi's Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        header {
+            background: #101d3a;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-title {
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-items {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 120px;
+            height: 120px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .product-info p {
+            margin-bottom: 9px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .subtotal {
+            color: #2563eb !important;
+            font-weight: bold;
+            font-size: 17px !important;
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .summary h2 {
+            margin-bottom: 22px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            color: #64748b;
+        }
+
+        .total-row {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            margin-top: 15px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #101d3a;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
+        .checkout-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .continue-btn {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .empty-cart {
+            background: white;
+            padding: 65px 20px;
+            text-align: center;
+            border-radius: 14px;
+        }
+
+        .empty-cart h2 {
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            background: #101d3a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 70px;
+        }
+
+        @media(max-width: 750px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .product-image {
+                width: 95px;
+                height: 95px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'product_list' %}" class="logo">
+        Jayanthi's Store
+    </a>
+
+    <nav>
+        <a href="{% url 'product_list' %}">Home</a>
+        <a href="{% url 'wishlist' %}">❤️ Wishlist</a>
+        <a href="{% url 'my_orders' %}">My Orders</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1 class="page-title">🛒 My Shopping Cart</h1>
+
+    {% if cart_items %}
+
+        <div class="cart-layout">
+
+            <section class="cart-items">
+
+                {% for item in cart_items %}
+
+                    <div class="cart-item">
+
+                        <div class="product-image">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}"
+                                     alt="{{ item.product.name }}">
+                            {% else %}
+                                No Image
+                            {% endif %}
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p>
+                                Price: ₹{{ item.product.price }}
+                            </p>
+
+                            <p>
+                                Quantity: {{ item.quantity }}
+                            </p>
+
+                            <p class="subtotal">
+                                Subtotal: ₹{{ item.subtotal }}
+                            </p>
+
+                            <form method="POST"
+                                  action="{% url 'remove_from_cart' item.product.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="remove-btn">
+                                    Remove Item
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+            <aside class="summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Items</span>
+                    <span>{{ cart_items|length }}</span>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span>₹{{ total }}</span>
+                </div>
+
+                <a href="{% url 'checkout' %}" class="checkout-btn">
+                    Proceed to Checkout →
+                </a>
+
+                <a href="{% url 'product_list' %}" class="continue-btn">
+                    ← Continue Shopping
+                </a>
+
+            </aside>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h2>Your Cart is Empty 🛒</h2>
+
+            <p>
+                You haven't added any products to your cart yet.
+            </p>
+
+            <a href="{% url 'product_list' %}" class="checkout-btn"
+               style="max-width:220px; margin: auto;">
+                Start Shopping
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <p>© 2026 Jayanthi's Store. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

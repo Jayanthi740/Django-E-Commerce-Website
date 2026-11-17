@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Jayanthi's Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            padding: 40px 20px;
+            color: #192653;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #192653;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            margin-top: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #304681;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .errorlist {
+            color: red;
+            margin-top: 5px;
+        }
+
+        .messages {
+            margin-bottom: 15px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>👤 My Profile</h1>
+
+        <p class="subtitle">
+            View and update your personal information.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="messages">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+
+            <label>First Name</label>
+            {{ form.first_name }}
+            {{ form.first_name.errors }}
+
+            <label>Last Name</label>
+            {{ form.last_name }}
+            {{ form.last_name.errors }}
+
+            <label>Email Address</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+
+            <button type="submit">
+                Update Profile
+            </button>
+            <a href="{% url 'change_password' %}" class="back">
+                🔐 Change Password
+            </a>
+
+            <br><br>
+
+            <a href="{% url 'saved_address' %}" class="back">
+                📍 Saved Delivery Information
+            </a>
+
+        </form>
+
+        <a href="{% url 'product_list' %}" class="back">
+            ← Back to Store
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

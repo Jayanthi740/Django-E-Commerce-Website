@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | Jayanthi's Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #192653;
+        }
+
+        header {
+            background: #192653;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            color: #ffb6c1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .wishlist-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+        .image-box {
+            height: 240px;
+            background: #f1f1f1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .wishlist-card:hover .image-box img {
+            transform: scale(1.06);
+        }
+
+        .heart {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            color: #e63963;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #159957;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .stock {
+            color: #159957;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .out-stock {
+            color: #dc3545;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 11px 8px;
+            border: none;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-btn {
+            background: #192653;
+            color: white;
+        }
+
+        .cart-btn:hover {
+            background: #304681;
+        }
+
+        .remove-btn {
+            background: #ffe5e9;
+            color: #dc3545;
+        }
+
+        .remove-btn:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            padding: 65px 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .empty .icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .empty h2 {
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: #192653;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .shop-btn:hover {
+            background: #304681;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            header nav {
+                display: flex;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            header a {
+                margin-left: 0;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛍️ Jayanthi's Store</h2>
+
+    <nav>
+        <a href="{% url 'product_list' %}">Home</a>
+        <a href="{% url 'cart_detail' %}">My Cart 🛒</a>
+        <a href="{% url 'my_orders' %}">My Orders 📦</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>❤️ My Wishlist</h1>
+        <p>Your favourite products, all in one place.</p>
+    </div>
+
+    {% if wishlist_items %}
+
+        <div class="wishlist-grid">
+
+            {% for item in wishlist_items %}
+
+                <div class="wishlist-card">
+
+                    <div class="image-box">
+
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}"
+                                 alt="{{ item.product.name }}">
+                        {% else %}
+                            <img src="https://placehold.co/400x300?text=No+Image"
+                                 alt="No product image">
+                        {% endif %}
+
+                        <div class="heart">♥</div>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <p class="price">
+                            ₹{{ item.product.price|floatformat:2 }}
+                        </p>
+
+                        {% if item.product.stock > 0 %}
+                            <p class="stock">✓ In Stock</p>
+                        {% else %}
+                            <p class="stock out-stock">✕ Out of Stock</p>
+                        {% endif %}
+
+                        <div class="actions">
+
+                            {% if item.product.stock > 0 %}
+                                <form method="POST"
+                                      action="{% url 'add_wishlist_to_cart' item.product.id %}"
+                                      style="flex: 1;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn cart-btn">
+                                        🛒 Add to Cart
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            <form method="POST"
+                                  action="{% url 'remove_from_wishlist' item.id %}"
+                                  style="flex: 1;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn remove-btn">
+                                    Remove
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            <div class="icon">💔</div>
+
+            <h2>Your Wishlist is Empty!</h2>
+
+            <p>You haven't added any favourite products yet.</p>
+
+            <a href="{% url 'product_list' %}" class="shop-btn">
+                Explore Products →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 Jayanthi's Store. All Rights Reserved.
+</footer>
+
+</body>
+</html>

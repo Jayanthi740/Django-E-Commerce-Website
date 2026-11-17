@@ -1,0 +1,564 @@
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | Jayanthi's Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: #101d3a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #60a5fa;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .product-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .product-image {
+            height: 400px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .no-image {
+            color: #64748b;
+        }
+
+        .product-info {
+            padding: 10px;
+        }
+
+        .product-info h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .category {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #2563eb;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .rating {
+            color: #f59e0b;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .stock {
+            color: #16a34a;
+            margin-bottom: 20px;
+        }
+
+        .out-stock {
+            color: #dc2626;
+        }
+
+        .quantity-input {
+            padding: 11px;
+            width: 90px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            margin-right: 10px;
+        }
+
+        .primary-btn {
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .wishlist-btn {
+            padding: 12px 20px;
+            background: #ffe4e6;
+            color: #e11d48;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .review-section {
+            margin-top: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .review-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .review-form {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .review-form label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        .review-form select,
+        .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+        }
+
+        .review-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .review-card {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 0;
+        }
+
+        .review-card:last-child {
+            border-bottom: none;
+        }
+
+        .review-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .review-stars {
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+
+        .review-comment {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .review-date {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .delete-btn {
+            margin-top: 12px;
+            padding: 8px 14px;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .empty-reviews {
+            color: #64748b;
+            padding: 15px 0;
+        }
+
+        footer {
+            margin-top: 60px;
+            background: #101d3a;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 750px) {
+            .product-section {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .product-info h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="{% url 'product_list' %}" class="logo">
+        Jayanthi's Store
+    </a>
+
+    <nav>
+        <a href="{% url 'product_list' %}">Home</a>
+        <a href="{% url 'cart' %}">🛒 Cart</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'wishlist' %}">❤️ Wishlist</a>
+            <a href="{% url 'my_orders' %}">My Orders</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <a href="{% url 'product_list' %}" class="back-link">
+        ← Back to Products
+    </a>
+
+    <section class="product-section">
+
+        <div class="product-image">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <span class="no-image">No Image Available</span>
+            {% endif %}
+
+        </div>
+
+        <div class="product-info">
+
+            <h1>{{ product.name }}</h1>
+
+            {% if product.category %}
+                <p class="category">
+                    Category: {{ product.category.name }}
+                </p>
+            {% endif %}
+
+            <p class="price">
+                ₹{{ product.price }}
+            </p>
+
+            <p class="rating">
+                ⭐
+                {% if average_rating %}
+                    {{ average_rating|floatformat:1 }} / 5
+                {% else %}
+                    No ratings yet
+                {% endif %}
+
+                ({{ review_count }} reviews)
+            </p>
+
+            <p class="description">
+                {{ product.description|linebreaksbr }}
+            </p>
+
+            {% if product.stock > 0 %}
+
+                <p class="stock">
+                    ✔ In Stock ({{ product.stock }} available)
+                </p>
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'add_to_cart' product.id %}">
+
+                        {% csrf_token %}
+
+                        <label for="quantity">Quantity:</label>
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            id="quantity"
+                            class="quantity-input"
+                            value="1"
+                            min="1"
+                            max="{{ product.stock }}"
+                            required
+                        >
+
+                        <button type="submit" class="primary-btn">
+                            Add to Cart 🛒
+                        </button>
+
+                    </form>
+
+                    <form method="POST"
+                          action="{% url 'add_to_wishlist' product.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="wishlist-btn">
+                            ❤️ Add to Wishlist
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="primary-btn">
+                        Login to Buy
+                    </a>
+
+                {% endif %}
+
+            {% else %}
+
+                <p class="stock out-stock">
+                    ✖ Currently Out of Stock
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Customer Reviews -->
+
+    <section class="review-section">
+
+        <h2>Customer Reviews ⭐</h2>
+
+        {% if user.is_authenticated %}
+
+            <div class="review-form">
+
+                {% if user_review %}
+                    <h3>Edit Your Review</h3>
+                {% else %}
+                    <h3>Write a Review</h3>
+                {% endif %}
+
+                <form method="POST" action="{% url 'submit_review' product.id %}">
+
+                    {% csrf_token %}
+
+                    <label for="rating">Your Rating</label>
+
+                    <select name="rating" id="rating" required>
+                        <option value="">Select Rating</option>
+
+                        <option value="5"
+                            {% if user_review.rating == 5 %}selected{% endif %}>
+                            ⭐⭐⭐⭐⭐ - Excellent
+                        </option>
+
+                        <option value="4"
+                            {% if user_review.rating == 4 %}selected{% endif %}>
+                            ⭐⭐⭐⭐ - Very Good
+                        </option>
+
+                        <option value="3"
+                            {% if user_review.rating == 3 %}selected{% endif %}>
+                            ⭐⭐⭐ - Good
+                        </option>
+
+                        <option value="2"
+                            {% if user_review.rating == 2 %}selected{% endif %}>
+                            ⭐⭐ - Average
+                        </option>
+
+                        <option value="1"
+                            {% if user_review.rating == 1 %}selected{% endif %}>
+                            ⭐ - Poor
+                        </option>
+
+                    </select>
+
+                    <label for="comment">Your Comment</label>
+
+                    <textarea
+                        name="comment"
+                        id="comment"
+                        placeholder="Share your experience..."
+                    >{% if user_review %}{{ user_review.comment }}{% endif %}</textarea>
+
+                    <br><br>
+
+                    <button type="submit" class="primary-btn">
+                        {% if user_review %}
+                            Update Review
+                        {% else %}
+                            Submit Review
+                        {% endif %}
+                    </button>
+
+                </form>
+
+                {% if user_review %}
+                    <form method="POST"
+                          action="{% url 'delete_review' product.id %}"
+                          style="margin-top: 12px;">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-btn"
+                                onclick="return confirm('Are you sure you want to delete your review?');">
+                            Delete My Review
+                        </button>
+
+                    </form>
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p>
+                Please
+                <a href="{% url 'login' %}" style="color:#2563eb;">
+                    Login
+                </a>
+                to write a review.
+            </p>
+
+        {% endif %}
+
+
+        <!-- Display Reviews -->
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <h3>{{ review.user.username }}</h3>
+
+                <p class="review-stars">
+                    {% for star in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                            ⭐
+                        {% endif %}
+                    {% endfor %}
+                </p>
+
+                <p class="review-comment">
+                    {{ review.comment|default:"No comment provided." }}
+                </p>
+
+                <p class="review-date">
+                    {{ review.created_at|date:"d M Y" }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-reviews">
+                No reviews yet. Be the first to review this product!
+            </p>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Jayanthi's Store. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

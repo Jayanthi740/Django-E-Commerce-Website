@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<h1>{{ title }}</h1>
+
+<div style="margin-top: 20px;">
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="button">
+            Submit CSV
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

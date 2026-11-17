@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saved Address | Jayanthi's Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            padding: 40px 20px;
+            color: #192653;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #192653;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #304681;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .messages {
+            color: green;
+            margin-bottom: 15px;
+        }
+
+        .errorlist {
+            color: red;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>📍 Saved Delivery Information</h1>
+
+        <p class="subtitle">
+            Save your delivery details for future orders.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="messages">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            {{ form.full_name }}
+            {{ form.full_name.errors }}
+
+            <label>Phone Number</label>
+            {{ form.phone_number }}
+            {{ form.phone_number.errors }}
+
+            <label>Address</label>
+            {{ form.address_line }}
+            {{ form.address_line.errors }}
+
+            <label>City</label>
+            {{ form.city }}
+            {{ form.city.errors }}
+
+            <label>State</label>
+            {{ form.state }}
+            {{ form.state.errors }}
+
+            <label>PIN Code</label>
+            {{ form.postal_code }}
+            {{ form.postal_code.errors }}
+
+            <button type="submit">
+                Save Delivery Information
+            </button>
+
+        </form>
+
+        <a href="{% url 'profile' %}" class="back">
+            ← Back to Profile
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Successful</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .success-box {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        a {
+            display: inline-block;
+            background: #192653;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success-box">
+
+    <h1>Order Placed Successfully! 🎉</h1>
+
+    <h3>Thank you for shopping with Jayanthi's Store.</h3>
+
+    <p>Your Order ID: <strong>#{{ order.id }}</strong></p>
+
+    <p>Order Status: {{ order.get_status_display }}</p>
+
+    <p>Total Amount: ₹{{ order.total }}</p>
+
+    <p>Delivery Address: {{ order.shipping_address }}</p>
+
+    <a href="{% url 'product_list' %}">Continue Shopping</a>
+
+</div>
+
+</body>
+</html>

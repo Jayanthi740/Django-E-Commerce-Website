@@ -1,0 +1,205 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<h1>Inventory Dashboard</h1>
+
+<style>
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.card {
+    background: var(--body-bg);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 15px 0 0;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.dashboard-table th {
+    background: var(--darkened-bg);
+}
+
+.low-stock {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.out-stock {
+    color: #dc2626;
+    font-weight: bold;
+}
+</style>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Products</h3>
+        <p>{{ total_products }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Stock</h3>
+        <p>{{ total_stock }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Low Stock Products</h3>
+        <p class="low-stock">{{ low_stock_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Out of Stock</h3>
+        <p class="out-stock">{{ out_of_stock_count }}</p>
+    </div>
+
+</div>
+
+<h2>Low Stock Alerts</h2>
+
+<table class="dashboard-table">
+
+    <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Available Stock</th>
+    </tr>
+
+    {% for product in low_stock %}
+
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category|default:"No Category" }}</td>
+        <td class="low-stock">{{ product.stock }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3">No low-stock products.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<h2>Out of Stock Products</h2>
+
+<table class="dashboard-table">
+
+    <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Stock</th>
+    </tr>
+
+    {% for product in out_of_stock %}
+
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category|default:"No Category" }}</td>
+        <td class="out-stock">Out of Stock</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3">All products are in stock.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<h2>Category Summary</h2>
+
+<table class="dashboard-table">
+
+    <tr>
+        <th>Category</th>
+        <th>Number of Products</th>
+    </tr>
+
+    {% for category in category_summary %}
+
+    <tr>
+        <td>{{ category.name }}</td>
+        <td>{{ category.product_count }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="2">No categories available.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<h2>Complete Inventory</h2>
+
+<table class="dashboard-table">
+
+    <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Status</th>
+    </tr>
+
+    {% for product in products %}
+
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category|default:"No Category" }}</td>
+        <td>₹{{ product.price }}</td>
+        <td>{{ product.stock }}</td>
+        <td>
+            {% if product.stock == 0 %}
+                <span class="out-stock">Out of Stock</span>
+            {% elif product.stock < 10 %}
+                <span class="low-stock">Low Stock</span>
+            {% else %}
+                Available
+            {% endif %}
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<a href="{% url 'admin:store_product_changelist' %}">
+    Back to Products
+</a>
+
+{% endblock %}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #263248;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #101b35;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .add-btn {
+            background: #101b35;
+            color: white;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            padding: 12px;
+            width: 70%;
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .search-btn {
+            background: #263e70;
+            color: white;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #777;
+            background: #f8f9fc;
+        }
+
+        .product-img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .edit-btn {
+            background: #e5edff;
+            color: #2452a0;
+        }
+
+        .delete-btn {
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        .message {
+            background: #e0f5e9;
+            color: #168447;
+            padding: 14px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .back {
+            color: #263e70;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .search-box input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'admin_dashboard' %}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <div class="header">
+
+        <h1>Product Management</h1>
+
+        <a href="{% url 'add_product' %}" class="btn add-btn">
+            + Add New Product
+        </a>
+
+    </div>
+
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+
+    <div class="search-box">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search products..."
+                value="{{ search_query }}"
+            >
+
+            <button class="btn search-btn" type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="table-box">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                    <tr>
+
+                        <td>
+                            {% if product.image %}
+                                <img
+                                    src="{{ product.image.url }}"
+                                    class="product-img"
+                                    alt="{{ product.name }}"
+                                >
+                            {% else %}
+                                No Image
+                            {% endif %}
+                        </td>
+
+                        <td>{{ product.name }}</td>
+
+                        <td>
+                            {{ product.category|default:"Uncategorized" }}
+                        </td>
+
+                        <td>₹{{ product.price }}</td>
+
+                        <td>{{ product.stock }}</td>
+
+                        <td>
+                            {% if product.is_active %}
+                                Active
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{% url 'edit_product' product.id %}"
+                                class="btn edit-btn"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{% url 'delete_product' product.id %}"
+                                class="btn delete-btn"
+                            >
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+                            No products found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

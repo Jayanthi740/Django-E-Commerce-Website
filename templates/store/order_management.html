@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management | Jayanthi's Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .header {
+            background: #101d3a;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+        }
+
+        .top-links {
+            margin-bottom: 20px;
+        }
+
+        .top-links a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .shipped {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .delivered {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .view-btn {
+            display: inline-block;
+            background: #101d3a;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .action-form {
+            margin-top: 10px;
+        }
+
+        .action-form select {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .action-form button {
+            width: 100%;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Order Management</h1>
+        <p>Manage and monitor all customer orders.</p>
+    </div>
+
+    <div class="top-links">
+        <a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+    </div>
+
+    <form method="GET" class="filters">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search customer username..."
+            value="{{ search_query }}"
+        >
+
+        <select name="status">
+            <option value="">All Orders</option>
+
+            {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search / Filter</button>
+
+    </form>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+
+                <tr>
+
+                    <td>#{{ order.id }}</td>
+
+                    <td>{{ order.customer.username }}</td>
+
+                    <td>{{ order.created_at|date:"d M Y" }}</td>
+
+                    <td>{{ order.items.count }}</td>
+
+                    <td>₹{{ order.total }}</td>
+
+                    <td>
+                        <span class="status {{ order.status|lower }}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <a class="view-btn" href="{% url 'order_detail' order.id %}">
+                            View Details
+                        </a>
+
+                        {% if order.status == 'PENDING' %}
+
+                            <form class="action-form" method="POST" action="{% url 'update_order_status' order.id %}">
+                                {% csrf_token %}
+
+                                <select name="status">
+                                    <option value="PAID">Mark as Paid</option>
+                                    <option value="CANCELLED">Cancel Order</option>
+                                </select>
+
+                                <button type="submit">Update</button>
+                            </form>
+
+                        {% elif order.status == 'PAID' %}
+
+                            <form class="action-form" method="POST" action="{% url 'update_order_status' order.id %}">
+                                {% csrf_token %}
+
+                                <input type="hidden" name="status" value="SHIPPED">
+
+                                <button type="submit">Mark as Shipped</button>
+                            </form>
+
+                        {% elif order.status == 'SHIPPED' %}
+
+                            <form class="action-form" method="POST" action="{% url 'update_order_status' order.id %}">
+                                {% csrf_token %}
+
+                                <input type="hidden" name="status" value="DELIVERED">
+
+                                <button type="submit">Mark as Delivered</button>
+                            </form>
+
+                        {% else %}
+
+                            <p>No actions available</p>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No orders found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

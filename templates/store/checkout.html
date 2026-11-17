@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Jayanthi's Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #192653;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #777;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 21px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 130px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            border-color: #192653;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #192653;
+        }
+
+        .coupon-box {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f4f6fb;
+            border-radius: 10px;
+        }
+
+        .coupon-box h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .coupon-success {
+            color: green;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .discount {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .product {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            color: #555;
+        }
+
+        .total {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            font-size: 21px;
+            font-weight: bold;
+            color: #192653;
+        }
+
+        button {
+            width: 100%;
+            background: #192653;
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 9px;
+            margin-top: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #304681;
+            transform: translateY(-2px);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #192653;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .secure {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        @media(max-width: 750px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Complete Your Order 🛒</h1>
+        <p>You're just one step away from your purchase!</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <div class="card">
+
+            <h2>📍 Delivery Information</h2>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="shipping_address">
+                    Complete Delivery Address
+                </label>
+
+                <textarea
+                    id="shipping_address"
+                    name="shipping_address"
+                    placeholder="Enter your house number, street, city, state and PIN code..."
+                    required
+                    minlength="10"
+                >{{ request.POST.shipping_address|default:'' }}</textarea>
+
+                <div class="coupon-box">
+
+                    <h3>🎟️ Apply Coupon</h3>
+
+                    <label for="coupon_code">Coupon Code</label>
+
+                    <input
+                        type="text"
+                        id="coupon_code"
+                        name="coupon_code"
+                        placeholder="Enter coupon code"
+                        value="{{ coupon_code }}"
+                    >
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="apply_coupon"
+                        formnovalidate
+                    >
+                        Apply Coupon
+                    </button>
+
+                    {% if coupon %}
+                        <p class="coupon-success">
+                            ✓ {{ coupon.code }} applied!
+                            {{ coupon.discount_percentage }}% discount
+                        </p>
+                    {% endif %}
+
+                </div>
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="place_order"
+                >
+                    Place My Order →
+                </button>
+
+            </form>
+
+            <a href="{% url 'cart_detail' %}" class="back">
+                ← Back to Shopping Cart
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <h2>📦 Order Summary</h2>
+
+            {% for item in cart_items %}
+
+                <div class="product">
+
+                    {% if item.product.image %}
+                        <img
+                            src="{{ item.product.image.url }}"
+                            alt="{{ item.product.name }}"
+                        >
+                    {% endif %}
+
+                    <div class="product-info">
+                        <h3>{{ item.product.name }}</h3>
+                        <p>Quantity: {{ item.quantity }}</p>
+                    </div>
+
+                    <div class="price">
+                        ₹{{ item.subtotal }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>₹{{ total }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Coupon Discount</span>
+                <strong class="discount">
+                    - ₹{{ discount_amount }}
+                </strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Shipping</span>
+                <strong>FREE</strong>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span>₹{{ payable_total }}</span>
+            </div>
+
+            <p class="secure">
+                🔒 Your order information is protected.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

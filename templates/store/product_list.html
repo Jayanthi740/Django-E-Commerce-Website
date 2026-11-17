@@ -1,0 +1,469 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayanthi's Store | Shop Online</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: #101d3a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .logout-form {
+            display: inline;
+        }
+
+        .logout-form button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 65px 7%;
+            background: linear-gradient(120deg, #101d3a, #1e40af);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #dbeafe;
+        }
+
+        .hero span {
+            color: #60a5fa;
+        }
+
+        .container {
+            width: 86%;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            font-size: 27px;
+            margin-bottom: 22px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .filter-box input,
+        .filter-box select {
+            padding: 12px;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+            flex: 1;
+            min-width: 180px;
+            font-size: 14px;
+        }
+
+        .filter-box button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .filter-box button:hover {
+            background: #1d4ed8;
+        }
+
+        .clear-btn {
+            padding: 12px 20px;
+            background: #e2e8f0;
+            border-radius: 7px;
+            color: #334155;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .category {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: #f59e0b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stock {
+            color: #16a34a;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .out-stock {
+            color: #dc2626;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .details-btn,
+        .cart-btn,
+        .wishlist-btn {
+            border: none;
+            padding: 10px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .details-btn {
+            background: #e0ecff;
+            color: #1d4ed8;
+            flex: 1;
+        }
+
+        .cart-btn {
+            background: #2563eb;
+            color: white;
+            flex: 1;
+        }
+
+        .cart-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .wishlist-btn {
+            background: #ffe4e6;
+            color: #e11d48;
+            font-size: 17px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 12px;
+            color: #64748b;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 25px;
+            text-align: center;
+            background: #101d3a;
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'product_list' %}" class="logo">
+        Jayanthi's Store
+    </a>
+
+    <nav>
+        {% if user.is_authenticated %}
+            <span>Hi, {{ user.username }}</span>
+
+            <a href="{% url 'wishlist' %}">❤️ Wishlist</a>
+            <a href="{% url 'cart' %}">🛒 Cart</a>
+            <a href="{% url 'profile' %}">My Profile</a>
+
+            <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+            <a href="{% url 'cart' %}">🛒 Cart</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to <span>Jayanthi's Store</span></h1>
+    <p>Discover amazing products at the best prices.</p>
+</section>
+
+<main class="container">
+
+    <h2 class="section-title">Explore Our Products 🛍️</h2>
+
+    <form method="GET" action="{% url 'product_list' %}" class="filter-box">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search products..."
+            value="{{ search_query }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+                <option value="{{ category.slug }}"
+                    {% if selected_category == category.slug %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'product_list' %}" class="clear-btn">
+            Clear
+        </a>
+
+    </form>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                <a href="{% url 'product_detail' product.slug %}">
+                    <div class="product-image">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}">
+                        {% else %}
+                            <span class="no-image">No Image Available</span>
+                        {% endif %}
+
+                    </div>
+                </a>
+
+                <div class="product-info">
+
+                    <h3>{{ product.name }}</h3>
+
+                    {% if product.category %}
+                        <p class="category">
+                            {{ product.category.name }}
+                        </p>
+                    {% endif %}
+
+                    <p class="price">
+                        ₹{{ product.price }}
+                    </p>
+
+                    <p class="rating">
+                        ⭐
+                        {% if product.average_rating %}
+                            {{ product.average_rating|floatformat:1 }}
+                        {% else %}
+                            New
+                        {% endif %}
+
+                        ({{ product.total_reviews }} reviews)
+                    </p>
+
+                    {% if product.stock > 0 %}
+                        <p class="stock">
+                            ✔ In Stock ({{ product.stock }} available)
+                        </p>
+                    {% else %}
+                        <p class="stock out-stock">
+                            ✖ Out of Stock
+                        </p>
+                    {% endif %}
+
+                    <div class="card-buttons">
+
+                        <a href="{% url 'product_detail' product.slug %}"
+                           class="details-btn">
+                            View Details
+                        </a>
+
+                        {% if user.is_authenticated and product.stock > 0 %}
+                            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="cart-btn">
+                                    Add to Cart
+                                </button>
+                            </form>
+                        {% elif not user.is_authenticated %}
+                            <a href="{% url 'login' %}" class="cart-btn">
+                                Login to Buy
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <form method="POST"
+                              action="{% url 'add_to_wishlist' product.id %}"
+                              style="margin-top: 10px;">
+                            {% csrf_token %}
+                            <button type="submit" class="wishlist-btn">
+                                ❤️ Add to Wishlist
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        {% empty %}
+
+            <div class="empty-message">
+                <h2>No Products Found 😕</h2>
+                <p>Try searching with another product name or category.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Jayanthi's Store. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
