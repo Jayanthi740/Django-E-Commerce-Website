@@ -154,4 +154,9 @@ urlpatterns = [
         views.import_products,
         name='import_products'
     ),
+    path(
+        'cart/update/<int:product_id>/',
+        views.update_cart,
+        name='update_cart'
+    ),
 ]

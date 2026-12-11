@@ -31,39 +31,66 @@ from .forms import CouponForm
 from django.utils import timezone
 import csv
 import io
-
 from django.utils.text import slugify
 from django.db import transaction
 from decimal import Decimal, InvalidOperation
-
-
+from django.core.paginator import Paginator
+from django.db.models import Q
 
 def product_list(request):
     products = Product.objects.filter(
         is_active=True
     ).annotate(
         average_rating=Avg('reviews__rating'),
-        total_reviews=Count('reviews')
+        total_reviews=Count('reviews', distinct=True)
     )
+
     categories = Category.objects.all()
 
-    search_query = request.GET.get('q', '')
-    category_slug = request.GET.get('category', '')
+    search_query = request.GET.get('q', '').strip()
+    category_slug = request.GET.get('category', '').strip()
+    sort_by = request.GET.get('sort', 'newest')
 
     if search_query:
-        products = products.filter(name__icontains=search_query)
+        products = products.filter(
+            Q(name__icontains=search_query) |
+            Q(description__icontains=search_query)
+        )
 
     if category_slug:
-        products = products.filter(category__slug=category_slug)
+        products = products.filter(
+            category__slug=category_slug
+        )
+
+    sort_options = {
+        'newest': '-created_at',
+        'price_low': 'price',
+        'price_high': '-price',
+        'name': 'name',
+        'rating': '-average_rating',
+    }
+
+    products = products.order_by(
+        sort_options.get(sort_by, '-created_at')
+    )
+
+    paginator = Paginator(products, 8)
+    page_obj = paginator.get_page(request.GET.get('page'))
 
     context = {
-        'products': products,
+        'products': page_obj,
+        'page_obj': page_obj,
         'categories': categories,
         'search_query': search_query,
         'selected_category': category_slug,
+        'sort_by': sort_by,
     }
 
-    return render(request, 'store/product_list.html', context)
+    return render(
+        request,
+        'store/product_list.html',
+        context
+    )
 
 def product_detail(request, slug):
     product = get_object_or_404(
@@ -95,27 +122,43 @@ def product_detail(request, slug):
         'user_review': user_review,
     })
 
+@require_POST
 def add_to_cart(request, product_id):
-    if request.method == 'POST':
-        product = get_object_or_404(
-            Product,
-            id=product_id,
-            is_active=True
-        )
+    product = get_object_or_404(
+        Product,
+        id=product_id,
+        is_active=True
+    )
 
+    try:
         quantity = int(request.POST.get('quantity', 1))
+    except (ValueError, TypeError):
+        messages.error(request, 'Please enter a valid quantity.')
+        return redirect('product_detail', slug=product.slug)
 
-        if quantity < 1 or quantity > product.stock:
-            return redirect('product_detail', slug=product.slug)
+    if quantity < 1:
+        messages.error(request, 'Quantity must be at least 1.')
+        return redirect('product_detail', slug=product.slug)
 
-        cart = request.session.get('cart', {})
-        product_id = str(product.id)
+    cart = request.session.get('cart', {})
+    product_key = str(product.id)
 
-        current_quantity = cart.get(product_id, 0)
+    try:
+        current_quantity = int(cart.get(product_key, 0))
+    except (ValueError, TypeError):
+        current_quantity = 0
 
-        if current_quantity + quantity <= product.stock:
-            cart[product_id] = current_quantity + quantity
-            request.session['cart'] = cart
+    if current_quantity + quantity > product.stock:
+        messages.error(
+            request,
+            f'Only {product.stock} units are available.'
+        )
+        return redirect('product_detail', slug=product.slug)
+
+    cart[product_key] = current_quantity + quantity
+    request.session['cart'] = cart
+
+    messages.success(request, 'Product added to cart!')
 
     return redirect('cart_detail')
 
@@ -149,6 +192,42 @@ def cart_detail(request):
         'cart_items': cart_items,
         'total': total,
     })
+@require_POST
+def update_cart(request, product_id):
+    product = get_object_or_404(
+        Product,
+        id=product_id,
+        is_active=True
+    )
+
+    cart = request.session.get('cart', {})
+
+    try:
+        quantity = int(request.POST.get('quantity', 1))
+    except (ValueError, TypeError):
+        messages.error(request, 'Invalid quantity.')
+        return redirect('cart_detail')
+
+    if quantity == 0:
+        cart.pop(str(product_id), None)
+
+    elif quantity < 0:
+        messages.error(request, 'Quantity cannot be negative.')
+
+    elif quantity > product.stock:
+        messages.error(
+            request,
+            f'Only {product.stock} units are available.'
+        )
+
+    else:
+        cart[str(product_id)] = quantity
+        messages.success(request, 'Cart updated successfully!')
+
+    request.session['cart'] = cart
+    request.session.modified = True
+
+    return redirect('cart_detail')
 
 
 def remove_from_cart(request, product_id):

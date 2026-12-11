@@ -134,6 +134,10 @@
                 width: 100%;
                 margin-bottom: 10px;
             }
+            .import-btn {
+            background: #168447;
+            color: white;
+            }
         }
     </style>
 </head>
@@ -146,15 +150,19 @@
         ← Back to Dashboard
     </a>
 
-    <div class="header">
+   <div class="header">
+    <h1>Product Management</h1>
 
-        <h1>Product Management</h1>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="{% url 'import_products' %}" class="btn import-btn">
+            📁 Import Products CSV
+        </a>
 
         <a href="{% url 'add_product' %}" class="btn add-btn">
             + Add New Product
         </a>
-
     </div>
+</div>
 
 
     {% if messages %}

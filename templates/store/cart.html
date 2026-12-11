@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Shopping Cart | Jayanthi's Store</title>
 
     <style>
@@ -15,16 +14,12 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f5f7fb;
+            background: #f4f7fc;
             color: #1e293b;
         }
 
-        a {
-            text-decoration: none;
-        }
-
         header {
-            background: #101d3a;
+            background: #0f172a;
             color: white;
             padding: 20px 7%;
             display: flex;
@@ -34,19 +29,20 @@
             gap: 15px;
         }
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #60a5fa;
+        header h1 {
+            font-size: 24px;
         }
 
         nav {
             display: flex;
-            gap: 22px;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
         nav a {
             color: white;
+            text-decoration: none;
+            font-weight: 600;
         }
 
         nav a:hover {
@@ -54,14 +50,26 @@
         }
 
         .container {
-            width: 88%;
-            max-width: 1200px;
+            width: 90%;
+            max-width: 1100px;
             margin: 40px auto;
         }
 
         .page-title {
-            font-size: 30px;
             margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px 18px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #dcfce7;
+            color: #166534;
         }
 
         .cart-layout {
@@ -72,113 +80,129 @@
         }
 
         .cart-items {
-            background: white;
-            padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
         .cart-item {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .item-top {
             display: flex;
-            align-items: center;
-            gap: 22px;
-            padding: 20px 0;
-            border-bottom: 1px solid #e2e8f0;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
-        .cart-item:last-child {
-            border-bottom: none;
+        .item-name {
+            font-size: 19px;
+            color: #0f172a;
+            margin-bottom: 10px;
         }
 
-        .product-image {
-            width: 120px;
-            height: 120px;
-            background: #f1f5f9;
-            border-radius: 10px;
-            overflow: hidden;
-            flex-shrink: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .product-info {
-            flex: 1;
-        }
-
-        .product-info h3 {
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-
-        .product-info p {
-            margin-bottom: 9px;
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .subtotal {
-            color: #2563eb !important;
+        .item-price {
+            color: #2563eb;
             font-weight: bold;
-            font-size: 17px !important;
+            font-size: 17px;
+        }
+
+        .quantity-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .quantity-form label {
+            font-weight: 600;
+        }
+
+        .quantity-form input {
+            width: 85px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .update-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .remove-form {
+            margin-top: 15px;
         }
 
         .remove-btn {
             background: #fee2e2;
             color: #dc2626;
-            border: none;
-            padding: 9px 15px;
-            border-radius: 7px;
-            cursor: pointer;
-            margin-top: 5px;
         }
 
         .remove-btn:hover {
             background: #fecaca;
         }
 
+        .subtotal {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #475569;
+        }
+
         .summary {
             background: white;
             padding: 25px;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
         }
 
         .summary h2 {
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 18px;
-            color: #64748b;
+            margin-bottom: 15px;
+            color: #475569;
         }
 
-        .total-row {
+        .summary-total {
             border-top: 1px solid #e2e8f0;
-            padding-top: 20px;
-            margin-top: 15px;
+            padding-top: 18px;
             font-size: 21px;
             font-weight: bold;
-            color: #101d3a;
+            color: #0f172a;
         }
 
         .checkout-btn {
             display: block;
-            width: 100%;
             text-align: center;
+            text-decoration: none;
             background: #2563eb;
             color: white;
             padding: 14px;
             border-radius: 8px;
-            margin-top: 25px;
+            margin-top: 22px;
             font-weight: bold;
         }
 
@@ -189,16 +213,18 @@
         .continue-btn {
             display: block;
             text-align: center;
-            margin-top: 18px;
+            text-decoration: none;
             color: #2563eb;
-            font-weight: bold;
+            margin-top: 18px;
+            font-weight: 600;
         }
 
         .empty-cart {
             background: white;
-            padding: 65px 20px;
             text-align: center;
-            border-radius: 14px;
+            padding: 65px 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
         }
 
         .empty-cart h2 {
@@ -210,12 +236,21 @@
             margin-bottom: 25px;
         }
 
+        .shop-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+        }
+
         footer {
-            background: #101d3a;
+            background: #0f172a;
             color: white;
             text-align: center;
             padding: 25px;
-            margin-top: 70px;
+            margin-top: 60px;
         }
 
         @media(max-width: 750px) {
@@ -223,18 +258,28 @@
                 grid-template-columns: 1fr;
             }
 
-            .cart-item {
-                align-items: flex-start;
-                flex-wrap: wrap;
+            .summary {
+                position: static;
+            }
+        }
+
+        @media(max-width: 500px) {
+            header {
+                flex-direction: column;
+                text-align: center;
             }
 
-            .product-image {
-                width: 95px;
-                height: 95px;
+            nav {
+                justify-content: center;
+                gap: 13px;
             }
 
             .container {
                 width: 94%;
+            }
+
+            .item-top {
+                flex-direction: column;
             }
         }
     </style>
@@ -243,74 +288,115 @@
 <body>
 
 <header>
-    <a href="{% url 'product_list' %}" class="logo">
-        Jayanthi's Store
-    </a>
+
+    <h1>Jayanthi's Store</h1>
 
     <nav>
         <a href="{% url 'product_list' %}">Home</a>
-        <a href="{% url 'wishlist' %}">❤️ Wishlist</a>
-        <a href="{% url 'my_orders' %}">My Orders</a>
+        <a href="{% url 'cart_detail' %}">Cart</a>
+
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'my_wishlist' %}">Wishlist</a>
+            <a href="{% url 'my_orders' %}">My Orders</a>
+            <a href="{% url 'profile' %}">Profile</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
     </nav>
+
 </header>
 
-<main class="container">
+<div class="container">
 
-    <h1 class="page-title">🛒 My Shopping Cart</h1>
+    <h1 class="page-title">Your Shopping Cart</h1>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
 
     {% if cart_items %}
 
         <div class="cart-layout">
 
-            <section class="cart-items">
+            <div class="cart-items">
 
                 {% for item in cart_items %}
 
                     <div class="cart-item">
 
-                        <div class="product-image">
-                            {% if item.product.image %}
-                                <img src="{{ item.product.image.url }}"
-                                     alt="{{ item.product.name }}">
-                            {% else %}
-                                No Image
-                            {% endif %}
-                        </div>
+                        <div class="item-top">
 
-                        <div class="product-info">
+                            <div>
+                                <h3 class="item-name">
+                                    {{ item.product.name }}
+                                </h3>
 
-                            <h3>{{ item.product.name }}</h3>
+                                <p class="item-price">
+                                    ₹{{ item.product.price }}
+                                </p>
+                            </div>
 
-                            <p>
-                                Price: ₹{{ item.product.price }}
-                            </p>
-
-                            <p>
-                                Quantity: {{ item.quantity }}
-                            </p>
-
-                            <p class="subtotal">
-                                Subtotal: ₹{{ item.subtotal }}
-                            </p>
-
-                            <form method="POST"
-                                  action="{% url 'remove_from_cart' item.product.id %}">
-
-                                {% csrf_token %}
-
-                                <button type="submit" class="remove-btn">
-                                    Remove Item
-                                </button>
-
-                            </form>
+                            <div>
+                                <strong>
+                                    Subtotal: ₹{{ item.subtotal }}
+                                </strong>
+                            </div>
 
                         </div>
+
+                        <form
+                            method="POST"
+                            action="{% url 'update_cart' item.product.id %}"
+                            class="quantity-form"
+                        >
+                            {% csrf_token %}
+
+                            <label for="quantity-{{ item.product.id }}">
+                                Quantity:
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity-{{ item.product.id }}"
+                                name="quantity"
+                                value="{{ item.quantity }}"
+                                min="0"
+                                max="{{ item.product.stock }}"
+                                required
+                            >
+
+                            <button type="submit" class="update-btn">
+                                Update Cart
+                            </button>
+
+                        </form>
+
+                        <p class="subtotal">
+                            Available stock: {{ item.product.stock }}
+                        </p>
+
+                        <form
+                            method="POST"
+                            action="{% url 'remove_from_cart' item.product.id %}"
+                            class="remove-form"
+                        >
+                            {% csrf_token %}
+
+                            <button type="submit" class="remove-btn">
+                                Remove Item
+                            </button>
+
+                        </form>
 
                     </div>
 
                 {% endfor %}
 
-            </section>
+            </div>
 
             <aside class="summary">
 
@@ -321,17 +407,21 @@
                     <span>{{ cart_items|length }}</span>
                 </div>
 
-                <div class="summary-row total-row">
+                <div class="summary-row summary-total">
                     <span>Total</span>
                     <span>₹{{ total }}</span>
                 </div>
 
+                <p style="color:#64748b; font-size:13px; margin-top:12px;">
+                    Delivery charges, if applicable, will be shown during checkout.
+                </p>
+
                 <a href="{% url 'checkout' %}" class="checkout-btn">
-                    Proceed to Checkout →
+                    Proceed to Checkout
                 </a>
 
                 <a href="{% url 'product_list' %}" class="continue-btn">
-                    ← Continue Shopping
+                    Continue Shopping
                 </a>
 
             </aside>
@@ -342,14 +432,13 @@
 
         <div class="empty-cart">
 
-            <h2>Your Cart is Empty 🛒</h2>
+            <h2>Your Cart is Empty!</h2>
 
             <p>
-                You haven't added any products to your cart yet.
+                You haven't added any products to your shopping cart yet.
             </p>
 
-            <a href="{% url 'product_list' %}" class="checkout-btn"
-               style="max-width:220px; margin: auto;">
+            <a href="{% url 'product_list' %}" class="shop-btn">
                 Start Shopping
             </a>
 
@@ -357,7 +446,7 @@
 
     {% endif %}
 
-</main>
+</div>
 
 <footer>
     <p>© 2026 Jayanthi's Store. All Rights Reserved.</p>

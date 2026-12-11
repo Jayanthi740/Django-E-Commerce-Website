@@ -2,21 +2,33 @@
 
 {% block content %}
 
-<h1>{{ title }}</h1>
+<div style="padding: 25px;">
 
-<div style="margin-top: 20px;">
+    <h1>Import Products from CSV</h1>
 
-    <form method="post" enctype="multipart/form-data">
+    <p>Select your products.csv file below.</p>
+
+    <form method="POST" enctype="multipart/form-data">
 
         {% csrf_token %}
 
         {{ form.as_p }}
 
-        <button type="submit" class="button">
-            Submit CSV
+        <br>
+
+        <button type="submit"
+                class="default"
+                style="padding: 12px 25px; cursor: pointer;">
+
+            Import Products
+
         </button>
 
     </form>
+
+    <br>
+
+    <a href="../">Back to Products</a>
 
 </div>
 

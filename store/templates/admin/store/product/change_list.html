@@ -3,26 +3,9 @@
 {% block object-tools-items %}
 
 <li>
-    <a href="inventory-dashboard/" class="addlink">
-        Inventory Dashboard
-    </a>
-</li>
-
-<li>
-    <a href="import-csv/" class="addlink">
-        Import Products CSV
-    </a>
-</li>
-
-<li>
-    <a href="export-csv/" class="addlink">
-        Export Products CSV
-    </a>
-</li>
-
-<li>
-    <a href="stock-update/" class="addlink">
-        Bulk Stock Update
+    <a href="{% url 'admin:store_product_automatic_images' %}"
+       class="addlink">
+        Automatic Product Images
     </a>
 </li>
 

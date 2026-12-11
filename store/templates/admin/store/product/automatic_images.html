@@ -1,0 +1,39 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<h1>Automatic Product Image Downloader</h1>
+
+<h3>
+    Products without images: {{ missing_count }}
+</h3>
+
+<p>
+    Search and download commercially licensed images
+    using Openverse.
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Number of products:</label>
+
+    <input
+        type="number"
+        name="batch_size"
+        value="10"
+        min="1"
+        max="10"
+        required
+    >
+
+    <br><br>
+
+    <button type="submit" class="default">
+        Download Product Images
+    </button>
+
+</form>
+
+{% endblock %}
